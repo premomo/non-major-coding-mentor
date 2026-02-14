@@ -1,0 +1,39 @@
+EE
+======================================================================
+ERROR: test_chunk_documents (__main__.TestDataLoader.test_chunk_documents)
+문서 분할 기능 테스트
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\AI bootcamp\coding_mentor_bot\tests\test_data_loader.py", line 40, in test_chunk_documents
+    docs = load_documents(self.test_dir)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\AI bootcamp\coding_mentor_bot\src\data_loader.py", line 30, in load_documents
+    from langchain_community.document_loaders import TextLoader
+  File "C:\Users\LG\AppData\Local\Programs\Python\Python312\Lib\site-packages\langchain_community\document_loaders\__init__.py", line 163, in <module>
+    from langchain_community.document_loaders.pebblo import PebbloSafeLoader
+  File "C:\Users\LG\AppData\Local\Programs\Python\Python312\Lib\site-packages\langchain_community\document_loaders\pebblo.py", line 5, in <module>
+    import pwd
+ModuleNotFoundError: No module named 'pwd'
+
+======================================================================
+ERROR: test_load_documents (__main__.TestDataLoader.test_load_documents)
+문서 로딩 기능 테스트
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\AI bootcamp\coding_mentor_bot\tests\test_data_loader.py", line 30, in test_load_documents
+    docs = load_documents(self.test_dir)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\AI bootcamp\coding_mentor_bot\src\data_loader.py", line 30, in load_documents
+    from langchain_community.document_loaders import TextLoader
+  File "C:\Users\LG\AppData\Local\Programs\Python\Python312\Lib\site-packages\langchain_community\document_loaders\__init__.py", line 163, in <module>
+    from langchain_community.document_loaders.pebblo import PebbloSafeLoader
+  File "C:\Users\LG\AppData\Local\Programs\Python\Python312\Lib\site-packages\langchain_community\document_loaders\pebblo.py", line 5, in <module>
+    import pwd
+ModuleNotFoundError: No module named 'pwd'
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.346s
+
+FAILED (errors=2)
+Loading documents from tests/temp_data...
+Loading documents from tests/temp_data...

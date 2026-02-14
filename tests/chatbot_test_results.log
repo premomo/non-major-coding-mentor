@@ -1,0 +1,972 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.5, pytest-8.3.4, pluggy-1.5.0 -- C:\Users\LG\anaconda3\python.exe
+cachedir: .pytest_cache
+rootdir: C:\AI bootcamp\coding_mentor_bot
+plugins: anyio-4.7.0, langsmith-0.4.55
+collecting ... collected 10 items
+
+tests/test_chatbot.py::test_chatbot_individual_question[\uc2a4\ud0dd\uc774 \ubb50\uc57c?-keywords0] Configuration validated successfully.
+FAILED
+tests/test_chatbot.py::test_chatbot_individual_question[\ubc30\uc5f4\uacfc \ub9ac\uc2a4\ud2b8\uc758 \ucc28\uc774\ub294?-keywords1] FAILED
+tests/test_chatbot.py::test_chatbot_individual_question[\uc7ac\uadc0 \ud568\uc218\uac00 \ubb50\uc57c?-keywords2] FAILED
+tests/test_chatbot.py::test_chatbot_individual_question[\ud050 \uc124\uba85\ud574\uc918-keywords3] FAILED
+tests/test_chatbot.py::test_chatbot_individual_question[\ub3d9\uc801 \ud504\ub85c\uadf8\ub798\ubc0d\uc774 \ubb50\uc57c?-keywords4] FAILED
+tests/test_chatbot.py::test_chatbot_individual_question[RAG\uac00 \ubb50\uc57c?-keywords5] FAILED
+tests/test_chatbot.py::test_chatbot_individual_question[\uc815\ub82c \uc54c\uace0\ub9ac\uc998 \uc911 \ubb50\uac00 \ube68\ub77c?-keywords6] FAILED
+tests/test_chatbot.py::test_chatbot_individual_question[asdfqwer-keywords7] FAILED
+tests/test_chatbot.py::test_chatbot_individual_question[\uc2dc\uac04 \ubcf5\uc7a1\ub3c4 Big-O\uac00 \ubb50\uc57c?-keywords8] FAILED
+tests/test_chatbot.py::test_chatbot_individual_question[\ud574\uc2dc\ub9f5 \uc124\uba85\ud574\uc918-keywords9] FAILED
+
+================================== FAILURES ===================================
+_ test_chatbot_individual_question[\uc2a4\ud0dd\uc774 \ubb50\uc57c?-keywords0] _
+
+bot_graph = <langgraph.graph.state.CompiledStateGraph object at 0x000001DF986D3B60>
+question = '스택이 뭐야?', keywords = ['스택', 'LIFO', '접시']
+
+    @pytest.mark.parametrize("question, keywords", TEST_CASES)
+    def test_chatbot_individual_question(bot_graph, question, keywords):
+        """각 질문에 대한 챗봇의 응답 시간과 키워드 포함 여부를 테스트합니다."""
+        start_time = time.time()
+    
+        try:
+            # LangGraph 실행
+>           result = bot_graph.invoke({
+                "question": question,
+                "chat_history": [],
+                "easy_mode": True,
+                "context": [],
+                "answer": "",
+                "sources": []
+            })
+
+tests\test_chatbot.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\LG\anaconda3\Lib\site-packages\langgraph\pregel\main.py:3068: in invoke
+    for chunk in self.stream(
+C:\Users\LG\anaconda3\Lib\site-packages\langgraph\pregel\main.py:2643: in stream
+    for _ in runner.tick(
+C:\Users\LG\anaconda3\Lib\site-packages\langgraph\pregel\_runner.py:167: in tick
+    run_with_retry(
+C:\Users\LG\anaconda3\Lib\site-packages\langgraph\pregel\_retry.py:42: in run_with_retry
+    return task.proc.invoke(task.input, config)
+C:\Users\LG\anaconda3\Lib\site-packages\langgraph\_internal\_runnable.py:656: in invoke
+    input = context.run(step.invoke, input, config, **kwargs)
+C:\Users\LG\anaconda3\Lib\site-packages\langgraph\_internal\_runnable.py:400: in invoke
+    ret = self.func(*args, **kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+state = {'answer': '', 'chat_history': [], 'context': [], 'easy_mode': True, ...}
+
+    def retrieval_node(state: ChatState) -> ChatState:
+        """
+        벡터 저장소에서 관련 문서를 검색하는 노드
+    
+        Args:
+            state: 현재 상태 (question 포함)
+    
+        Returns:
+            ChatState: 업데이트된 상태 (context 추가)
+        """
+>       print(f"\U0001f50d \uac80\uc0c9 \uc911: '{state['question']}'")
+E       UnicodeEncodeError: 'cp949' codec can't encode character '\U0001f50d' in position 0: illegal multibyte sequence
+E       During task with name 'retrieval' and id '2ce717b4-536f-aa5b-c051-bc312f5f526f'
+
+src\langraph_bot.py:36: UnicodeEncodeError
+
+During handling of the above exception, another exception occurred:
+
+bot_graph = <langgraph.graph.state.CompiledStateGraph object at 0x000001DF986D3B60>
+question = '스택이 뭐야?', keywords = ['스택', 'LIFO', '접시']
+
+    @pytest.mark.parametrize("question, keywords", TEST_CASES)
+    def test_chatbot_individual_question(bot_graph, question, keywords):
+        """각 질문에 대한 챗봇의 응답 시간과 키워드 포함 여부를 테스트합니다."""
+        start_time = time.time()
+    
+        try:
+            # LangGraph 실행
+            result = bot_graph.invoke({
+                "question": question,
+                "chat_history": [],
+                "easy_mode": True,
+                "context": [],
+                "answer": "",
+                "sources": []
+            })
+    
+            end_time = time.time()
+            duration = end_time - start_time
+            answer = result.get("answer", "")
+    
+            # 1. 응답 시간 기록 (출력용)
+            # 2. 키워드 포함 여부 확인 (keywords가 있을 때만)
+            if keywords:
+                missing_keywords = [kw for kw in keywords if kw.lower() not in answer.lower()]
+                assert not missing_keywords, f"키워드 누락: {missing_keywords}"
+    
+            # 통과 메시지 출력 (pytest -s 옵션 사용 시 보임)
+            print(f"\nPASSED: 질문 '{question}' - {duration:.1f}초")
+    
+        except Exception as e:
+>           pytest.fail(f"FAILED: 질문 '{question}' - 에러 발생: {e}")
+E           Failed: FAILED: 질문 '스택이 뭐야?' - 에러 발생: 'cp949' codec can't encode character '\U0001f50d' in position 0: illegal multibyte sequence
+
+tests\test_chatbot.py:57: Failed
+_ test_chatbot_individual_question[\ubc30\uc5f4\uacfc \ub9ac\uc2a4\ud2b8\uc758 \ucc28\uc774\ub294?-keywords1] _
+
+bot_graph = <langgraph.graph.state.CompiledStateGraph object at 0x000001DF986D3B60>
+question = '배열과 리스트의 차이는?', keywords = ['배열', '리스트']
+
+    @pytest.mark.parametrize("question, keywords", TEST_CASES)
+    def test_chatbot_individual_question(bot_graph, question, keywords):
+        """각 질문에 대한 챗봇의 응답 시간과 키워드 포함 여부를 테스트합니다."""
+        start_time = time.time()
+    
+        try:
+            # LangGraph 실행
+>           result = bot_graph.invoke({
+                "question": question,
+                "chat_history": [],
+                "easy_mode": True,
+                "context": [],
+                "answer": "",
+                "sources": []
+            })
+
+tests\test_chatbot.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\LG\anaconda3\Lib\site-packages\langgraph\pregel\main.py:3068: in invoke
+    for chunk in self.stream(
+C:\Users\LG\anaconda3\Lib\site-packages\langgraph\pregel\main.py:2643: in stream
+    for _ in runner.tick(
+C:\Users\LG\anaconda3\Lib\site-packages\langgraph\pregel\_runner.py:167: in tick
+    run_with_retry(
+C:\Users\LG\anaconda3\Lib\site-packages\langgraph\pregel\_retry.py:42: in run_with_retry
+    return task.proc.invoke(task.input, config)
+C:\Users\LG\anaconda3\Lib\site-packages\langgraph\_internal\_runnable.py:656: in invoke
+    input = context.run(step.invoke, input, config, **kwargs)
+C:\Users\LG\anaconda3\Lib\site-packages\langgraph\_internal\_runnable.py:400: in invoke
+    ret = self.func(*args, **kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+state = {'answer': '', 'chat_history': [], 'context': [], 'easy_mode': True, ...}
+
+    def retrieval_node(state: ChatState) -> ChatState:
+        """
+        벡터 저장소에서 관련 문서를 검색하는 노드
+    
+        Args:
+            state: 현재 상태 (question 포함)
+    
+        Returns:
+            ChatState: 업데이트된 상태 (context 추가)
+        """
+>       print(f"\U0001f50d \uac80\uc0c9 \uc911: '{state['question']}'")
+E       UnicodeEncodeError: 'cp949' codec can't encode character '\U0001f50d' in position 0: illegal multibyte sequence
+E       During task with name 'retrieval' and id '5ebfd6f6-94d2-db29-b221-419ca4a1d101'
+
+src\langraph_bot.py:36: UnicodeEncodeError
+
+During handling of the above exception, another exception occurred:
+
+bot_graph = <langgraph.graph.state.CompiledStateGraph object at 0x000001DF986D3B60>
+question = '배열과 리스트의 차이는?', keywords = ['배열', '리스트']
+
+    @pytest.mark.parametrize("question, keywords", TEST_CASES)
+    def test_chatbot_individual_question(bot_graph, question, keywords):
+        """각 질문에 대한 챗봇의 응답 시간과 키워드 포함 여부를 테스트합니다."""
+        start_time = time.time()
+    
+        try:
+            # LangGraph 실행
+            result = bot_graph.invoke({
+                "question": question,
+                "chat_history": [],
+                "easy_mode": True,
+                "context": [],
+                "answer": "",
+                "sources": []
+            })
+    
+            end_time = time.time()
+            duration = end_time - start_time
+            answer = result.get("answer", "")
+    
+            # 1. 응답 시간 기록 (출력용)
+            # 2. 키워드 포함 여부 확인 (keywords가 있을 때만)
+            if keywords:
+                missing_keywords = [kw for kw in keywords if kw.lower() not in answer.lower()]
+                assert not missing_keywords, f"키워드 누락: {missing_keywords}"
+    
+            # 통과 메시지 출력 (pytest -s 옵션 사용 시 보임)
+            print(f"\nPASSED: 질문 '{question}' - {duration:.1f}초")
+    
+        except Exception as e:
+>           pytest.fail(f"FAILED: 질문 '{question}' - 에러 발생: {e}")
+E           Failed: FAILED: 질문 '배열과 리스트의 차이는?' - 에러 발생: 'cp949' codec can't encode character '\U0001f50d' in position 0: illegal multibyte sequence
+
+tests\test_chatbot.py:57: Failed
+_ test_chatbot_individual_question[\uc7ac\uadc0 \ud568\uc218\uac00 \ubb50\uc57c?-keywords2] _
+
+bot_graph = <langgraph.graph.state.CompiledStateGraph object at 0x000001DF986D3B60>
+question = '재귀 함수가 뭐야?', keywords = ['재귀', '자기']
+
+    @pytest.mark.parametrize("question, keywords", TEST_CASES)
+    def test_chatbot_individual_question(bot_graph, question, keywords):
+        """각 질문에 대한 챗봇의 응답 시간과 키워드 포함 여부를 테스트합니다."""
+        start_time = time.time()
+    
+        try:
+            # LangGraph 실행
+>           result = bot_graph.invoke({
+                "question": question,
+                "chat_history": [],
+                "easy_mode": True,
+                "context": [],
+                "answer": "",
+                "sources": []
+            })
+
+tests\test_chatbot.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\LG\anaconda3\Lib\site-packages\langgraph\pregel\main.py:3068: in invoke
+    for chunk in self.stream(
+C:\Users\LG\anaconda3\Lib\site-packages\langgraph\pregel\main.py:2643: in stream
+    for _ in runner.tick(
+C:\Users\LG\anaconda3\Lib\site-packages\langgraph\pregel\_runner.py:167: in tick
+    run_with_retry(
+C:\Users\LG\anaconda3\Lib\site-packages\langgraph\pregel\_retry.py:42: in run_with_retry
+    return task.proc.invoke(task.input, config)
+C:\Users\LG\anaconda3\Lib\site-packages\langgraph\_internal\_runnable.py:656: in invoke
+    input = context.run(step.invoke, input, config, **kwargs)
+C:\Users\LG\anaconda3\Lib\site-packages\langgraph\_internal\_runnable.py:400: in invoke
+    ret = self.func(*args, **kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+state = {'answer': '', 'chat_history': [], 'context': [], 'easy_mode': True, ...}
+
+    def retrieval_node(state: ChatState) -> ChatState:
+        """
+        벡터 저장소에서 관련 문서를 검색하는 노드
+    
+        Args:
+            state: 현재 상태 (question 포함)
+    
+        Returns:
+            ChatState: 업데이트된 상태 (context 추가)
+        """
+>       print(f"\U0001f50d \uac80\uc0c9 \uc911: '{state['question']}'")
+E       UnicodeEncodeError: 'cp949' codec can't encode character '\U0001f50d' in position 0: illegal multibyte sequence
+E       During task with name 'retrieval' and id '798b71a5-8bca-c088-c758-2eefce8e08bb'
+
+src\langraph_bot.py:36: UnicodeEncodeError
+
+During handling of the above exception, another exception occurred:
+
+bot_graph = <langgraph.graph.state.CompiledStateGraph object at 0x000001DF986D3B60>
+question = '재귀 함수가 뭐야?', keywords = ['재귀', '자기']
+
+    @pytest.mark.parametrize("question, keywords", TEST_CASES)
+    def test_chatbot_individual_question(bot_graph, question, keywords):
+        """각 질문에 대한 챗봇의 응답 시간과 키워드 포함 여부를 테스트합니다."""
+        start_time = time.time()
+    
+        try:
+            # LangGraph 실행
+            result = bot_graph.invoke({
+                "question": question,
+                "chat_history": [],
+                "easy_mode": True,
+                "context": [],
+                "answer": "",
+                "sources": []
+            })
+    
+            end_time = time.time()
+            duration = end_time - start_time
+            answer = result.get("answer", "")
+    
+            # 1. 응답 시간 기록 (출력용)
+            # 2. 키워드 포함 여부 확인 (keywords가 있을 때만)
+            if keywords:
+                missing_keywords = [kw for kw in keywords if kw.lower() not in answer.lower()]
+                assert not missing_keywords, f"키워드 누락: {missing_keywords}"
+    
+            # 통과 메시지 출력 (pytest -s 옵션 사용 시 보임)
+            print(f"\nPASSED: 질문 '{question}' - {duration:.1f}초")
+    
+        except Exception as e:
+>           pytest.fail(f"FAILED: 질문 '{question}' - 에러 발생: {e}")
+E           Failed: FAILED: 질문 '재귀 함수가 뭐야?' - 에러 발생: 'cp949' codec can't encode character '\U0001f50d' in position 0: illegal multibyte sequence
+
+tests\test_chatbot.py:57: Failed
+_ test_chatbot_individual_question[\ud050 \uc124\uba85\ud574\uc918-keywords3] _
+
+bot_graph = <langgraph.graph.state.CompiledStateGraph object at 0x000001DF986D3B60>
+question = '큐 설명해줘', keywords = ['큐', 'FIFO', '줄']
+
+    @pytest.mark.parametrize("question, keywords", TEST_CASES)
+    def test_chatbot_individual_question(bot_graph, question, keywords):
+        """각 질문에 대한 챗봇의 응답 시간과 키워드 포함 여부를 테스트합니다."""
+        start_time = time.time()
+    
+        try:
+            # LangGraph 실행
+>           result = bot_graph.invoke({
+                "question": question,
+                "chat_history": [],
+                "easy_mode": True,
+                "context": [],
+                "answer": "",
+                "sources": []
+            })
+
+tests\test_chatbot.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\LG\anaconda3\Lib\site-packages\langgraph\pregel\main.py:3068: in invoke
+    for chunk in self.stream(
+C:\Users\LG\anaconda3\Lib\site-packages\langgraph\pregel\main.py:2643: in stream
+    for _ in runner.tick(
+C:\Users\LG\anaconda3\Lib\site-packages\langgraph\pregel\_runner.py:167: in tick
+    run_with_retry(
+C:\Users\LG\anaconda3\Lib\site-packages\langgraph\pregel\_retry.py:42: in run_with_retry
+    return task.proc.invoke(task.input, config)
+C:\Users\LG\anaconda3\Lib\site-packages\langgraph\_internal\_runnable.py:656: in invoke
+    input = context.run(step.invoke, input, config, **kwargs)
+C:\Users\LG\anaconda3\Lib\site-packages\langgraph\_internal\_runnable.py:400: in invoke
+    ret = self.func(*args, **kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+state = {'answer': '', 'chat_history': [], 'context': [], 'easy_mode': True, ...}
+
+    def retrieval_node(state: ChatState) -> ChatState:
+        """
+        벡터 저장소에서 관련 문서를 검색하는 노드
+    
+        Args:
+            state: 현재 상태 (question 포함)
+    
+        Returns:
+            ChatState: 업데이트된 상태 (context 추가)
+        """
+>       print(f"\U0001f50d \uac80\uc0c9 \uc911: '{state['question']}'")
+E       UnicodeEncodeError: 'cp949' codec can't encode character '\U0001f50d' in position 0: illegal multibyte sequence
+E       During task with name 'retrieval' and id '33fd9af6-ef1a-5aff-23ba-d4df8ad178b4'
+
+src\langraph_bot.py:36: UnicodeEncodeError
+
+During handling of the above exception, another exception occurred:
+
+bot_graph = <langgraph.graph.state.CompiledStateGraph object at 0x000001DF986D3B60>
+question = '큐 설명해줘', keywords = ['큐', 'FIFO', '줄']
+
+    @pytest.mark.parametrize("question, keywords", TEST_CASES)
+    def test_chatbot_individual_question(bot_graph, question, keywords):
+        """각 질문에 대한 챗봇의 응답 시간과 키워드 포함 여부를 테스트합니다."""
+        start_time = time.time()
+    
+        try:
+            # LangGraph 실행
+            result = bot_graph.invoke({
+                "question": question,
+                "chat_history": [],
+                "easy_mode": True,
+                "context": [],
+                "answer": "",
+                "sources": []
+            })
+    
+            end_time = time.time()
+            duration = end_time - start_time
+            answer = result.get("answer", "")
+    
+            # 1. 응답 시간 기록 (출력용)
+            # 2. 키워드 포함 여부 확인 (keywords가 있을 때만)
+            if keywords:
+                missing_keywords = [kw for kw in keywords if kw.lower() not in answer.lower()]
+                assert not missing_keywords, f"키워드 누락: {missing_keywords}"
+    
+            # 통과 메시지 출력 (pytest -s 옵션 사용 시 보임)
+            print(f"\nPASSED: 질문 '{question}' - {duration:.1f}초")
+    
+        except Exception as e:
+>           pytest.fail(f"FAILED: 질문 '{question}' - 에러 발생: {e}")
+E           Failed: FAILED: 질문 '큐 설명해줘' - 에러 발생: 'cp949' codec can't encode character '\U0001f50d' in position 0: illegal multibyte sequence
+
+tests\test_chatbot.py:57: Failed
+_ test_chatbot_individual_question[\ub3d9\uc801 \ud504\ub85c\uadf8\ub798\ubc0d\uc774 \ubb50\uc57c?-keywords4] _
+
+bot_graph = <langgraph.graph.state.CompiledStateGraph object at 0x000001DF986D3B60>
+question = '동적 프로그래밍이 뭐야?', keywords = ['동적', '작은']
+
+    @pytest.mark.parametrize("question, keywords", TEST_CASES)
+    def test_chatbot_individual_question(bot_graph, question, keywords):
+        """각 질문에 대한 챗봇의 응답 시간과 키워드 포함 여부를 테스트합니다."""
+        start_time = time.time()
+    
+        try:
+            # LangGraph 실행
+>           result = bot_graph.invoke({
+                "question": question,
+                "chat_history": [],
+                "easy_mode": True,
+                "context": [],
+                "answer": "",
+                "sources": []
+            })
+
+tests\test_chatbot.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\LG\anaconda3\Lib\site-packages\langgraph\pregel\main.py:3068: in invoke
+    for chunk in self.stream(
+C:\Users\LG\anaconda3\Lib\site-packages\langgraph\pregel\main.py:2643: in stream
+    for _ in runner.tick(
+C:\Users\LG\anaconda3\Lib\site-packages\langgraph\pregel\_runner.py:167: in tick
+    run_with_retry(
+C:\Users\LG\anaconda3\Lib\site-packages\langgraph\pregel\_retry.py:42: in run_with_retry
+    return task.proc.invoke(task.input, config)
+C:\Users\LG\anaconda3\Lib\site-packages\langgraph\_internal\_runnable.py:656: in invoke
+    input = context.run(step.invoke, input, config, **kwargs)
+C:\Users\LG\anaconda3\Lib\site-packages\langgraph\_internal\_runnable.py:400: in invoke
+    ret = self.func(*args, **kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+state = {'answer': '', 'chat_history': [], 'context': [], 'easy_mode': True, ...}
+
+    def retrieval_node(state: ChatState) -> ChatState:
+        """
+        벡터 저장소에서 관련 문서를 검색하는 노드
+    
+        Args:
+            state: 현재 상태 (question 포함)
+    
+        Returns:
+            ChatState: 업데이트된 상태 (context 추가)
+        """
+>       print(f"\U0001f50d \uac80\uc0c9 \uc911: '{state['question']}'")
+E       UnicodeEncodeError: 'cp949' codec can't encode character '\U0001f50d' in position 0: illegal multibyte sequence
+E       During task with name 'retrieval' and id '6c0278fb-1d04-30a8-bff0-c0b0e899751c'
+
+src\langraph_bot.py:36: UnicodeEncodeError
+
+During handling of the above exception, another exception occurred:
+
+bot_graph = <langgraph.graph.state.CompiledStateGraph object at 0x000001DF986D3B60>
+question = '동적 프로그래밍이 뭐야?', keywords = ['동적', '작은']
+
+    @pytest.mark.parametrize("question, keywords", TEST_CASES)
+    def test_chatbot_individual_question(bot_graph, question, keywords):
+        """각 질문에 대한 챗봇의 응답 시간과 키워드 포함 여부를 테스트합니다."""
+        start_time = time.time()
+    
+        try:
+            # LangGraph 실행
+            result = bot_graph.invoke({
+                "question": question,
+                "chat_history": [],
+                "easy_mode": True,
+                "context": [],
+                "answer": "",
+                "sources": []
+            })
+    
+            end_time = time.time()
+            duration = end_time - start_time
+            answer = result.get("answer", "")
+    
+            # 1. 응답 시간 기록 (출력용)
+            # 2. 키워드 포함 여부 확인 (keywords가 있을 때만)
+            if keywords:
+                missing_keywords = [kw for kw in keywords if kw.lower() not in answer.lower()]
+                assert not missing_keywords, f"키워드 누락: {missing_keywords}"
+    
+            # 통과 메시지 출력 (pytest -s 옵션 사용 시 보임)
+            print(f"\nPASSED: 질문 '{question}' - {duration:.1f}초")
+    
+        except Exception as e:
+>           pytest.fail(f"FAILED: 질문 '{question}' - 에러 발생: {e}")
+E           Failed: FAILED: 질문 '동적 프로그래밍이 뭐야?' - 에러 발생: 'cp949' codec can't encode character '\U0001f50d' in position 0: illegal multibyte sequence
+
+tests\test_chatbot.py:57: Failed
+_____ test_chatbot_individual_question[RAG\uac00 \ubb50\uc57c?-keywords5] _____
+
+bot_graph = <langgraph.graph.state.CompiledStateGraph object at 0x000001DF986D3B60>
+question = 'RAG가 뭐야?', keywords = ['RAG', '검색']
+
+    @pytest.mark.parametrize("question, keywords", TEST_CASES)
+    def test_chatbot_individual_question(bot_graph, question, keywords):
+        """각 질문에 대한 챗봇의 응답 시간과 키워드 포함 여부를 테스트합니다."""
+        start_time = time.time()
+    
+        try:
+            # LangGraph 실행
+>           result = bot_graph.invoke({
+                "question": question,
+                "chat_history": [],
+                "easy_mode": True,
+                "context": [],
+                "answer": "",
+                "sources": []
+            })
+
+tests\test_chatbot.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\LG\anaconda3\Lib\site-packages\langgraph\pregel\main.py:3068: in invoke
+    for chunk in self.stream(
+C:\Users\LG\anaconda3\Lib\site-packages\langgraph\pregel\main.py:2643: in stream
+    for _ in runner.tick(
+C:\Users\LG\anaconda3\Lib\site-packages\langgraph\pregel\_runner.py:167: in tick
+    run_with_retry(
+C:\Users\LG\anaconda3\Lib\site-packages\langgraph\pregel\_retry.py:42: in run_with_retry
+    return task.proc.invoke(task.input, config)
+C:\Users\LG\anaconda3\Lib\site-packages\langgraph\_internal\_runnable.py:656: in invoke
+    input = context.run(step.invoke, input, config, **kwargs)
+C:\Users\LG\anaconda3\Lib\site-packages\langgraph\_internal\_runnable.py:400: in invoke
+    ret = self.func(*args, **kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+state = {'answer': '', 'chat_history': [], 'context': [], 'easy_mode': True, ...}
+
+    def retrieval_node(state: ChatState) -> ChatState:
+        """
+        벡터 저장소에서 관련 문서를 검색하는 노드
+    
+        Args:
+            state: 현재 상태 (question 포함)
+    
+        Returns:
+            ChatState: 업데이트된 상태 (context 추가)
+        """
+>       print(f"\U0001f50d \uac80\uc0c9 \uc911: '{state['question']}'")
+E       UnicodeEncodeError: 'cp949' codec can't encode character '\U0001f50d' in position 0: illegal multibyte sequence
+E       During task with name 'retrieval' and id 'b1d33fc3-775d-7e9e-db13-989f77dcd5d1'
+
+src\langraph_bot.py:36: UnicodeEncodeError
+
+During handling of the above exception, another exception occurred:
+
+bot_graph = <langgraph.graph.state.CompiledStateGraph object at 0x000001DF986D3B60>
+question = 'RAG가 뭐야?', keywords = ['RAG', '검색']
+
+    @pytest.mark.parametrize("question, keywords", TEST_CASES)
+    def test_chatbot_individual_question(bot_graph, question, keywords):
+        """각 질문에 대한 챗봇의 응답 시간과 키워드 포함 여부를 테스트합니다."""
+        start_time = time.time()
+    
+        try:
+            # LangGraph 실행
+            result = bot_graph.invoke({
+                "question": question,
+                "chat_history": [],
+                "easy_mode": True,
+                "context": [],
+                "answer": "",
+                "sources": []
+            })
+    
+            end_time = time.time()
+            duration = end_time - start_time
+            answer = result.get("answer", "")
+    
+            # 1. 응답 시간 기록 (출력용)
+            # 2. 키워드 포함 여부 확인 (keywords가 있을 때만)
+            if keywords:
+                missing_keywords = [kw for kw in keywords if kw.lower() not in answer.lower()]
+                assert not missing_keywords, f"키워드 누락: {missing_keywords}"
+    
+            # 통과 메시지 출력 (pytest -s 옵션 사용 시 보임)
+            print(f"\nPASSED: 질문 '{question}' - {duration:.1f}초")
+    
+        except Exception as e:
+>           pytest.fail(f"FAILED: 질문 '{question}' - 에러 발생: {e}")
+E           Failed: FAILED: 질문 'RAG가 뭐야?' - 에러 발생: 'cp949' codec can't encode character '\U0001f50d' in position 0: illegal multibyte sequence
+
+tests\test_chatbot.py:57: Failed
+_ test_chatbot_individual_question[\uc815\ub82c \uc54c\uace0\ub9ac\uc998 \uc911 \ubb50\uac00 \ube68\ub77c?-keywords6] _
+
+bot_graph = <langgraph.graph.state.CompiledStateGraph object at 0x000001DF986D3B60>
+question = '정렬 알고리즘 중 뭐가 빨라?', keywords = ['정렬', '복잡도']
+
+    @pytest.mark.parametrize("question, keywords", TEST_CASES)
+    def test_chatbot_individual_question(bot_graph, question, keywords):
+        """각 질문에 대한 챗봇의 응답 시간과 키워드 포함 여부를 테스트합니다."""
+        start_time = time.time()
+    
+        try:
+            # LangGraph 실행
+>           result = bot_graph.invoke({
+                "question": question,
+                "chat_history": [],
+                "easy_mode": True,
+                "context": [],
+                "answer": "",
+                "sources": []
+            })
+
+tests\test_chatbot.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\LG\anaconda3\Lib\site-packages\langgraph\pregel\main.py:3068: in invoke
+    for chunk in self.stream(
+C:\Users\LG\anaconda3\Lib\site-packages\langgraph\pregel\main.py:2643: in stream
+    for _ in runner.tick(
+C:\Users\LG\anaconda3\Lib\site-packages\langgraph\pregel\_runner.py:167: in tick
+    run_with_retry(
+C:\Users\LG\anaconda3\Lib\site-packages\langgraph\pregel\_retry.py:42: in run_with_retry
+    return task.proc.invoke(task.input, config)
+C:\Users\LG\anaconda3\Lib\site-packages\langgraph\_internal\_runnable.py:656: in invoke
+    input = context.run(step.invoke, input, config, **kwargs)
+C:\Users\LG\anaconda3\Lib\site-packages\langgraph\_internal\_runnable.py:400: in invoke
+    ret = self.func(*args, **kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+state = {'answer': '', 'chat_history': [], 'context': [], 'easy_mode': True, ...}
+
+    def retrieval_node(state: ChatState) -> ChatState:
+        """
+        벡터 저장소에서 관련 문서를 검색하는 노드
+    
+        Args:
+            state: 현재 상태 (question 포함)
+    
+        Returns:
+            ChatState: 업데이트된 상태 (context 추가)
+        """
+>       print(f"\U0001f50d \uac80\uc0c9 \uc911: '{state['question']}'")
+E       UnicodeEncodeError: 'cp949' codec can't encode character '\U0001f50d' in position 0: illegal multibyte sequence
+E       During task with name 'retrieval' and id '2ae4a5cc-3fb1-6b82-d254-88169ae18020'
+
+src\langraph_bot.py:36: UnicodeEncodeError
+
+During handling of the above exception, another exception occurred:
+
+bot_graph = <langgraph.graph.state.CompiledStateGraph object at 0x000001DF986D3B60>
+question = '정렬 알고리즘 중 뭐가 빨라?', keywords = ['정렬', '복잡도']
+
+    @pytest.mark.parametrize("question, keywords", TEST_CASES)
+    def test_chatbot_individual_question(bot_graph, question, keywords):
+        """각 질문에 대한 챗봇의 응답 시간과 키워드 포함 여부를 테스트합니다."""
+        start_time = time.time()
+    
+        try:
+            # LangGraph 실행
+            result = bot_graph.invoke({
+                "question": question,
+                "chat_history": [],
+                "easy_mode": True,
+                "context": [],
+                "answer": "",
+                "sources": []
+            })
+    
+            end_time = time.time()
+            duration = end_time - start_time
+            answer = result.get("answer", "")
+    
+            # 1. 응답 시간 기록 (출력용)
+            # 2. 키워드 포함 여부 확인 (keywords가 있을 때만)
+            if keywords:
+                missing_keywords = [kw for kw in keywords if kw.lower() not in answer.lower()]
+                assert not missing_keywords, f"키워드 누락: {missing_keywords}"
+    
+            # 통과 메시지 출력 (pytest -s 옵션 사용 시 보임)
+            print(f"\nPASSED: 질문 '{question}' - {duration:.1f}초")
+    
+        except Exception as e:
+>           pytest.fail(f"FAILED: 질문 '{question}' - 에러 발생: {e}")
+E           Failed: FAILED: 질문 '정렬 알고리즘 중 뭐가 빨라?' - 에러 발생: 'cp949' codec can't encode character '\U0001f50d' in position 0: illegal multibyte sequence
+
+tests\test_chatbot.py:57: Failed
+____________ test_chatbot_individual_question[asdfqwer-keywords7] _____________
+
+bot_graph = <langgraph.graph.state.CompiledStateGraph object at 0x000001DF986D3B60>
+question = 'asdfqwer', keywords = []
+
+    @pytest.mark.parametrize("question, keywords", TEST_CASES)
+    def test_chatbot_individual_question(bot_graph, question, keywords):
+        """각 질문에 대한 챗봇의 응답 시간과 키워드 포함 여부를 테스트합니다."""
+        start_time = time.time()
+    
+        try:
+            # LangGraph 실행
+>           result = bot_graph.invoke({
+                "question": question,
+                "chat_history": [],
+                "easy_mode": True,
+                "context": [],
+                "answer": "",
+                "sources": []
+            })
+
+tests\test_chatbot.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\LG\anaconda3\Lib\site-packages\langgraph\pregel\main.py:3068: in invoke
+    for chunk in self.stream(
+C:\Users\LG\anaconda3\Lib\site-packages\langgraph\pregel\main.py:2643: in stream
+    for _ in runner.tick(
+C:\Users\LG\anaconda3\Lib\site-packages\langgraph\pregel\_runner.py:167: in tick
+    run_with_retry(
+C:\Users\LG\anaconda3\Lib\site-packages\langgraph\pregel\_retry.py:42: in run_with_retry
+    return task.proc.invoke(task.input, config)
+C:\Users\LG\anaconda3\Lib\site-packages\langgraph\_internal\_runnable.py:656: in invoke
+    input = context.run(step.invoke, input, config, **kwargs)
+C:\Users\LG\anaconda3\Lib\site-packages\langgraph\_internal\_runnable.py:400: in invoke
+    ret = self.func(*args, **kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+state = {'answer': '', 'chat_history': [], 'context': [], 'easy_mode': True, ...}
+
+    def retrieval_node(state: ChatState) -> ChatState:
+        """
+        벡터 저장소에서 관련 문서를 검색하는 노드
+    
+        Args:
+            state: 현재 상태 (question 포함)
+    
+        Returns:
+            ChatState: 업데이트된 상태 (context 추가)
+        """
+>       print(f"\U0001f50d \uac80\uc0c9 \uc911: '{state['question']}'")
+E       UnicodeEncodeError: 'cp949' codec can't encode character '\U0001f50d' in position 0: illegal multibyte sequence
+E       During task with name 'retrieval' and id '4e2f175e-2ac3-1ce3-dc69-a7168ea3fa6d'
+
+src\langraph_bot.py:36: UnicodeEncodeError
+
+During handling of the above exception, another exception occurred:
+
+bot_graph = <langgraph.graph.state.CompiledStateGraph object at 0x000001DF986D3B60>
+question = 'asdfqwer', keywords = []
+
+    @pytest.mark.parametrize("question, keywords", TEST_CASES)
+    def test_chatbot_individual_question(bot_graph, question, keywords):
+        """각 질문에 대한 챗봇의 응답 시간과 키워드 포함 여부를 테스트합니다."""
+        start_time = time.time()
+    
+        try:
+            # LangGraph 실행
+            result = bot_graph.invoke({
+                "question": question,
+                "chat_history": [],
+                "easy_mode": True,
+                "context": [],
+                "answer": "",
+                "sources": []
+            })
+    
+            end_time = time.time()
+            duration = end_time - start_time
+            answer = result.get("answer", "")
+    
+            # 1. 응답 시간 기록 (출력용)
+            # 2. 키워드 포함 여부 확인 (keywords가 있을 때만)
+            if keywords:
+                missing_keywords = [kw for kw in keywords if kw.lower() not in answer.lower()]
+                assert not missing_keywords, f"키워드 누락: {missing_keywords}"
+    
+            # 통과 메시지 출력 (pytest -s 옵션 사용 시 보임)
+            print(f"\nPASSED: 질문 '{question}' - {duration:.1f}초")
+    
+        except Exception as e:
+>           pytest.fail(f"FAILED: 질문 '{question}' - 에러 발생: {e}")
+E           Failed: FAILED: 질문 'asdfqwer' - 에러 발생: 'cp949' codec can't encode character '\U0001f50d' in position 0: illegal multibyte sequence
+
+tests\test_chatbot.py:57: Failed
+_ test_chatbot_individual_question[\uc2dc\uac04 \ubcf5\uc7a1\ub3c4 Big-O\uac00 \ubb50\uc57c?-keywords8] _
+
+bot_graph = <langgraph.graph.state.CompiledStateGraph object at 0x000001DF986D3B60>
+question = '시간 복잡도 Big-O가 뭐야?', keywords = ['Big-O', '최악']
+
+    @pytest.mark.parametrize("question, keywords", TEST_CASES)
+    def test_chatbot_individual_question(bot_graph, question, keywords):
+        """각 질문에 대한 챗봇의 응답 시간과 키워드 포함 여부를 테스트합니다."""
+        start_time = time.time()
+    
+        try:
+            # LangGraph 실행
+>           result = bot_graph.invoke({
+                "question": question,
+                "chat_history": [],
+                "easy_mode": True,
+                "context": [],
+                "answer": "",
+                "sources": []
+            })
+
+tests\test_chatbot.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\LG\anaconda3\Lib\site-packages\langgraph\pregel\main.py:3068: in invoke
+    for chunk in self.stream(
+C:\Users\LG\anaconda3\Lib\site-packages\langgraph\pregel\main.py:2643: in stream
+    for _ in runner.tick(
+C:\Users\LG\anaconda3\Lib\site-packages\langgraph\pregel\_runner.py:167: in tick
+    run_with_retry(
+C:\Users\LG\anaconda3\Lib\site-packages\langgraph\pregel\_retry.py:42: in run_with_retry
+    return task.proc.invoke(task.input, config)
+C:\Users\LG\anaconda3\Lib\site-packages\langgraph\_internal\_runnable.py:656: in invoke
+    input = context.run(step.invoke, input, config, **kwargs)
+C:\Users\LG\anaconda3\Lib\site-packages\langgraph\_internal\_runnable.py:400: in invoke
+    ret = self.func(*args, **kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+state = {'answer': '', 'chat_history': [], 'context': [], 'easy_mode': True, ...}
+
+    def retrieval_node(state: ChatState) -> ChatState:
+        """
+        벡터 저장소에서 관련 문서를 검색하는 노드
+    
+        Args:
+            state: 현재 상태 (question 포함)
+    
+        Returns:
+            ChatState: 업데이트된 상태 (context 추가)
+        """
+>       print(f"\U0001f50d \uac80\uc0c9 \uc911: '{state['question']}'")
+E       UnicodeEncodeError: 'cp949' codec can't encode character '\U0001f50d' in position 0: illegal multibyte sequence
+E       During task with name 'retrieval' and id '3e839131-7f66-6c6d-d22a-7d72c83ee770'
+
+src\langraph_bot.py:36: UnicodeEncodeError
+
+During handling of the above exception, another exception occurred:
+
+bot_graph = <langgraph.graph.state.CompiledStateGraph object at 0x000001DF986D3B60>
+question = '시간 복잡도 Big-O가 뭐야?', keywords = ['Big-O', '최악']
+
+    @pytest.mark.parametrize("question, keywords", TEST_CASES)
+    def test_chatbot_individual_question(bot_graph, question, keywords):
+        """각 질문에 대한 챗봇의 응답 시간과 키워드 포함 여부를 테스트합니다."""
+        start_time = time.time()
+    
+        try:
+            # LangGraph 실행
+            result = bot_graph.invoke({
+                "question": question,
+                "chat_history": [],
+                "easy_mode": True,
+                "context": [],
+                "answer": "",
+                "sources": []
+            })
+    
+            end_time = time.time()
+            duration = end_time - start_time
+            answer = result.get("answer", "")
+    
+            # 1. 응답 시간 기록 (출력용)
+            # 2. 키워드 포함 여부 확인 (keywords가 있을 때만)
+            if keywords:
+                missing_keywords = [kw for kw in keywords if kw.lower() not in answer.lower()]
+                assert not missing_keywords, f"키워드 누락: {missing_keywords}"
+    
+            # 통과 메시지 출력 (pytest -s 옵션 사용 시 보임)
+            print(f"\nPASSED: 질문 '{question}' - {duration:.1f}초")
+    
+        except Exception as e:
+>           pytest.fail(f"FAILED: 질문 '{question}' - 에러 발생: {e}")
+E           Failed: FAILED: 질문 '시간 복잡도 Big-O가 뭐야?' - 에러 발생: 'cp949' codec can't encode character '\U0001f50d' in position 0: illegal multibyte sequence
+
+tests\test_chatbot.py:57: Failed
+_ test_chatbot_individual_question[\ud574\uc2dc\ub9f5 \uc124\uba85\ud574\uc918-keywords9] _
+
+bot_graph = <langgraph.graph.state.CompiledStateGraph object at 0x000001DF986D3B60>
+question = '해시맵 설명해줘', keywords = ['해시', '키']
+
+    @pytest.mark.parametrize("question, keywords", TEST_CASES)
+    def test_chatbot_individual_question(bot_graph, question, keywords):
+        """각 질문에 대한 챗봇의 응답 시간과 키워드 포함 여부를 테스트합니다."""
+        start_time = time.time()
+    
+        try:
+            # LangGraph 실행
+>           result = bot_graph.invoke({
+                "question": question,
+                "chat_history": [],
+                "easy_mode": True,
+                "context": [],
+                "answer": "",
+                "sources": []
+            })
+
+tests\test_chatbot.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\LG\anaconda3\Lib\site-packages\langgraph\pregel\main.py:3068: in invoke
+    for chunk in self.stream(
+C:\Users\LG\anaconda3\Lib\site-packages\langgraph\pregel\main.py:2643: in stream
+    for _ in runner.tick(
+C:\Users\LG\anaconda3\Lib\site-packages\langgraph\pregel\_runner.py:167: in tick
+    run_with_retry(
+C:\Users\LG\anaconda3\Lib\site-packages\langgraph\pregel\_retry.py:42: in run_with_retry
+    return task.proc.invoke(task.input, config)
+C:\Users\LG\anaconda3\Lib\site-packages\langgraph\_internal\_runnable.py:656: in invoke
+    input = context.run(step.invoke, input, config, **kwargs)
+C:\Users\LG\anaconda3\Lib\site-packages\langgraph\_internal\_runnable.py:400: in invoke
+    ret = self.func(*args, **kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+state = {'answer': '', 'chat_history': [], 'context': [], 'easy_mode': True, ...}
+
+    def retrieval_node(state: ChatState) -> ChatState:
+        """
+        벡터 저장소에서 관련 문서를 검색하는 노드
+    
+        Args:
+            state: 현재 상태 (question 포함)
+    
+        Returns:
+            ChatState: 업데이트된 상태 (context 추가)
+        """
+>       print(f"\U0001f50d \uac80\uc0c9 \uc911: '{state['question']}'")
+E       UnicodeEncodeError: 'cp949' codec can't encode character '\U0001f50d' in position 0: illegal multibyte sequence
+E       During task with name 'retrieval' and id '9a2712c5-d082-ba01-a134-e0472af5f5a1'
+
+src\langraph_bot.py:36: UnicodeEncodeError
+
+During handling of the above exception, another exception occurred:
+
+bot_graph = <langgraph.graph.state.CompiledStateGraph object at 0x000001DF986D3B60>
+question = '해시맵 설명해줘', keywords = ['해시', '키']
+
+    @pytest.mark.parametrize("question, keywords", TEST_CASES)
+    def test_chatbot_individual_question(bot_graph, question, keywords):
+        """각 질문에 대한 챗봇의 응답 시간과 키워드 포함 여부를 테스트합니다."""
+        start_time = time.time()
+    
+        try:
+            # LangGraph 실행
+            result = bot_graph.invoke({
+                "question": question,
+                "chat_history": [],
+                "easy_mode": True,
+                "context": [],
+                "answer": "",
+                "sources": []
+            })
+    
+            end_time = time.time()
+            duration = end_time - start_time
+            answer = result.get("answer", "")
+    
+            # 1. 응답 시간 기록 (출력용)
+            # 2. 키워드 포함 여부 확인 (keywords가 있을 때만)
+            if keywords:
+                missing_keywords = [kw for kw in keywords if kw.lower() not in answer.lower()]
+                assert not missing_keywords, f"키워드 누락: {missing_keywords}"
+    
+            # 통과 메시지 출력 (pytest -s 옵션 사용 시 보임)
+            print(f"\nPASSED: 질문 '{question}' - {duration:.1f}초")
+    
+        except Exception as e:
+>           pytest.fail(f"FAILED: 질문 '{question}' - 에러 발생: {e}")
+E           Failed: FAILED: 질문 '해시맵 설명해줘' - 에러 발생: 'cp949' codec can't encode character '\U0001f50d' in position 0: illegal multibyte sequence
+
+tests\test_chatbot.py:57: Failed
+=========================== short test summary info ===========================
+FAILED tests/test_chatbot.py::test_chatbot_individual_question[\uc2a4\ud0dd\uc774 \ubb50\uc57c?-keywords0]
+FAILED tests/test_chatbot.py::test_chatbot_individual_question[\ubc30\uc5f4\uacfc \ub9ac\uc2a4\ud2b8\uc758 \ucc28\uc774\ub294?-keywords1]
+FAILED tests/test_chatbot.py::test_chatbot_individual_question[\uc7ac\uadc0 \ud568\uc218\uac00 \ubb50\uc57c?-keywords2]
+FAILED tests/test_chatbot.py::test_chatbot_individual_question[\ud050 \uc124\uba85\ud574\uc918-keywords3]
+FAILED tests/test_chatbot.py::test_chatbot_individual_question[\ub3d9\uc801 \ud504\ub85c\uadf8\ub798\ubc0d\uc774 \ubb50\uc57c?-keywords4]
+FAILED tests/test_chatbot.py::test_chatbot_individual_question[RAG\uac00 \ubb50\uc57c?-keywords5]
+FAILED tests/test_chatbot.py::test_chatbot_individual_question[\uc815\ub82c \uc54c\uace0\ub9ac\uc998 \uc911 \ubb50\uac00 \ube68\ub77c?-keywords6]
+FAILED tests/test_chatbot.py::test_chatbot_individual_question[asdfqwer-keywords7]
+FAILED tests/test_chatbot.py::test_chatbot_individual_question[\uc2dc\uac04 \ubcf5\uc7a1\ub3c4 Big-O\uac00 \ubb50\uc57c?-keywords8]
+FAILED tests/test_chatbot.py::test_chatbot_individual_question[\ud574\uc2dc\ub9f5 \uc124\uba85\ud574\uc918-keywords9]
+============================= 10 failed in 22.08s =============================
